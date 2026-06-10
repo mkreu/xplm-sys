@@ -1,4 +1,4 @@
-use std::{env, path::PathBuf, path::Path};
+use std::{env, path::Path, path::PathBuf};
 
 fn main() {
     println!("cargo:rerun-if-changed=NULL"); // forces the build script to run even when no file changed and a previous build is existent.
@@ -61,7 +61,8 @@ fn use_bindgen() {
         .clang_arg("-DXPLM301")
         .clang_arg("-DXPLM303")
         .clang_arg("-DXPLM400")
-        .clang_arg("-DXPLM410")
+        .clang_arg("-DXPLM411")
+        .clang_arg("-DXPLM420")
         .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
         .generate()
         .expect("Unable to generate bindings");
