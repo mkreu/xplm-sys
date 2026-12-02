@@ -63,6 +63,7 @@ fn use_bindgen() {
         .clang_arg("-DXPLM400")
         .clang_arg("-DXPLM411")
         .clang_arg("-DXPLM420")
+        .clang_arg("-DXPLM430")
         .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
         .generate()
         .expect("Unable to generate bindings");
