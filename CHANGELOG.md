@@ -1,5 +1,9 @@
 # xplm-sys changelog
 
+## 0.5.2 - yyyy-mm-dd
+
+* Updated X-Plane SDK to version 4.2.0
+
 ## 0.5.1 - 2024-11-13
 
 * Updated X-Plane SDK to version 4.1.1
