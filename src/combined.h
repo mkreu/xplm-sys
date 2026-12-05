@@ -16,6 +16,7 @@
 #include <XPLMMap.h>
 #include <XPLMMenus.h>
 #include <XPLMNavigation.h>
+#include <XPLMPanelGraphics.h>
 #include <XPLMPlanes.h>
 #include <XPLMPlugin.h>
 #include <XPLMProcessing.h>

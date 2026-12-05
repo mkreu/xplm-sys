@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Rust build and checks
+    runs-on: ubuntu-latest
+    container:
+      image: rust:slim
+    steps:
+      # rust:slim ships without git and node (both required to run
+      # actions/checkout), without libclang (required by bindgen) and
+      # without clippy, so install everything up front. run steps work
+      # before checkout because they do not need the repository contents.
+      - name: Install prerequisites
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git nodejs libclang-dev
+          rustup component add clippy
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build (default features)
+        run: cargo build
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      # The xplm420/xplm430/xplm440 features gate the SDK surfaces of the
+      # corresponding X-Plane releases; check every combination to make
+      # sure the bindings generate cleanly for each supported target.
+      - name: Check feature combinations
+        run: |
+          cargo check --no-default-features
+          cargo check --no-default-features --features xplm420
+          cargo check --no-default-features --features xplm430
+          cargo check --no-default-features --features xplm440
+      # Verify the crate packages and builds from the packaged state,
+      # as it would for a crates.io release (no upload happens).
+      - name: Publish dry-run
+        run: cargo publish --dry-run
